@@ -1,0 +1,14 @@
+{
+  "id": "1000001",
+  "ticketNumber": "555",
+  "departmentId": "42",
+  "status": "Open",
+  "subject": "Consulta de mi programa",
+  "description": "<div>Hola, quisiera confirmar en qué programa estoy matriculado.</div>",
+  "email": "estudiante@example.com",
+  "cf": {
+    "cf_numero_de_documento": "1234567890",
+    "cf_categoria": "ACADEMICO",
+    "cf_sub_categorias": "CONSULTA GENERAL"
+  }
+}

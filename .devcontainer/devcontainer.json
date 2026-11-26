@@ -1,0 +1,29 @@
+{
+  "name": "Google ADK Dev Container",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "adk-dev",
+  "runServices": ["adk-dev"],
+  "workspaceFolder": "/app",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "redhat.vscode-yaml",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true
+        },
+        "files.eol": "\n"
+      }
+    }
+  },
+  "forwardPorts": [8000, 8001],
+  "postCreateCommand": "pip install -r /app/requirements.txt -r /app/requirements-dev.txt",
+  "remoteUser": "adk"
+}

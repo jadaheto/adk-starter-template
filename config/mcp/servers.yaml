@@ -1,0 +1,42 @@
+# Servidores MCP disponibles para los LlmAgent del agente.
+#
+# Se cargan con core/deps.py -> AgentDependencies.mcp_toolsets(tool_filter=[...]).
+# Cada LlmAgent pide solo las tools que usa (tool_filter mínimo).
+# ${VARIABLE} se expande desde el entorno; si la URL queda vacía el servidor
+# se omite con un warning (no rompe el arranque).
+
+servers:
+  zoho:
+    enabled: true
+    transport: streamable_http
+    url: ${ZOHO_MCP_URL}
+    headers: {}
+    env: {}
+    timeout_seconds: 20
+    max_tools: 60
+    required_tool_names:
+      - "ZohoDesk_getAccessibleOrganizations"
+      - "ZohoDesk_getDepartments"
+      - "ZohoDesk_getDepartment"
+      - "ZohoDesk_getTicket"
+      - "ZohoDesk_sendReply"
+      - "ZohoDesk_updateTicket"
+      - "ZohoDesk_createTicketComment"
+    include_name_patterns:
+      - "ZohoDesk_.*Ticket.*"
+      - "ZohoDesk_.*Tickets.*"
+      - "ZohoDesk_listOfTickets"
+      - "ZohoDesk_searchTickets"
+      - "ZohoDesk_archivedTicketList"
+      - "ZohoDesk_getArchivedTickets"
+      - "ZohoDesk_sendReply"
+      - "ZohoDesk_updateTicket"
+      - "ZohoDesk_createTicketComment"
+      - "ZohoDesk_.*Department.*"
+      - "ZohoDesk_getDepartments"
+      - "ZohoDesk_getDepartment"
+      - "ZohoDesk_getDepartmentsByIds"
+      - "ZohoDesk_getAgentsInDepartment"
+      - "ZohoDesk_getAccessibleOrganizations"
+      - "ZohoDesk_getOrganization"
+    tool_name_prefix: zoho

@@ -1,0 +1,19 @@
+# Excepciones al gate pip-audit del workflow de despliegue.
+#
+# Formato: <ID>  # <paquete> - <justificacion>
+# El workflow construye los argumentos `--ignore-vuln=<ID>` a partir de
+# este archivo. Cada linea sin comentario es una excepcion aceptada.
+#
+# REGLA: una excepcion solo es valida si (a) no existe version corregida
+# compatible con los pins del proyecto, (b) el escenario de explotacion
+# no aplica a la topologia del agente, y (c) hay una mitigacion
+# documentada. Revisar en cada actualizacion de google-adk.
+
+# --- opentelemetry-api (transitiva de google-adk) ---
+# google-adk 2.9.1 exige opentelemetry-api>=1.39,<=1.42.1; la version
+# corregida (1.45.1) queda fuera de rango, asi que no hay ruta de
+# actualizacion sin cambiar google-adk.
+# Impacto: DoS por header `tracestate` malformado. No aplica: el agente no
+# extrae contexto de traza de headers entrantes (no usa
+# TraceContextTextMapPropagator ni importa opentelemetry en agents/).
+CVE-2026-114603  # opentelemetry-api 1.42.1 - sin version corregida compatible; no propagamos tracestate entrante

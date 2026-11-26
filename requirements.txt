@@ -1,0 +1,11 @@
+google-adk==2.9.1
+google-genai==2.24.0
+mcp==2.2.0
+python-dotenv==1.2.3
+httpx==0.28.1
+pyyaml==6.0.3
+google-cloud-firestore==2.21.0
+# Fija una version de setuptools sin CVE conocido (PYSEC-2026-3447,
+# GHSA-xmj3-9gf7-h52w): `python -m venv` siembra una version vulnerable en el
+# venv de auditoria y en /opt/venv de la imagen; este pin la reemplaza.
+setuptools==84.2.1

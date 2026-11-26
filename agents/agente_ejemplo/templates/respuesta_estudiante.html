@@ -1,0 +1,36 @@
+<!--
+  EJEMPLO — plantilla de respuesta al estudiante.
+  Marcadores disponibles (core/templates.py):
+    {{ numero_ticket }}   número del ticket
+    {{ mensaje }}         texto redactado por el flujo (se escapa como HTML)
+    {{ survey_html }}     tools.zoho_actions._build_survey_template()  (SURVEY_URL)
+    {{ watermark_html }}  tools.zoho_actions.build_watermark_html()    (ASSETS_FAB, WATERMARK_*)
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Respuesta a tu solicitud</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f4f4;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <table width="600" cellpadding="0" cellspacing="0"
+               style="max-width:600px;width:100%;background-color:#ffffff;border-radius:6px;">
+          <tr>
+            <td style="padding:24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#333333;">
+              <p style="margin:0 0 16px 0;">Cordial saludo,</p>
+              <p style="margin:0 0 16px 0;">Hemos recibido tu solicitud con número de ticket <strong>#{{ numero_ticket }}</strong>.</p>
+              <p style="margin:0 0 16px 0;">{{ mensaje }}</p>
+              {{ survey_html }}
+              <p style="margin:16px 0 0 0;">Gracias por comunicarte con nosotros.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+  {{ watermark_html }}
+</body>
+</html>

@@ -1,0 +1,34 @@
+# ══════════════════════════════════════════════════════════════
+# Plantilla ADK — entorno local
+# ══════════════════════════════════════════════════════════════
+#   docker compose up --build adk-dev   → Dev UI      http://localhost:8000
+#   docker compose up --build adk-api   → API REST    http://localhost:8001
+# ══════════════════════════════════════════════════════════════
+
+services:
+
+  adk-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    command: >
+      sh -c "cd /app/agents && adk web . --host 0.0.0.0 --port 8000 --no_use_local_storage"
+
+  adk-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    command: >
+      sh -c "cd /app/agents && adk api_server . --host 0.0.0.0 --port 8001 --no_use_local_storage"
